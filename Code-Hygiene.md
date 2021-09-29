@@ -1,0 +1,2 @@
+* Don't panic. In general, the only case where a panic is appropriate is conditions where the program or at least the goroutine should crash.
+* Don't ignore errors. It is rarely appropriate to completely ignore an error. If a function needs to return a recoverable error, such as 'entry not found', use a specific error value and have the caller check for it.
