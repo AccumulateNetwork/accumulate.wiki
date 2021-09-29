@@ -1,2 +1,6 @@
-* Don't panic. In general, the only case where a panic is appropriate is conditions where the program or at least the goroutine should crash.
-* Don't ignore errors. It is rarely appropriate to completely ignore an error. If a function needs to return a recoverable error, such as 'entry not found', use a specific error value and have the caller check for it.
+* **Be careful with range variables.** Range variables, as in `for i, value := range array`, are overwritten on each loop iteration. Taking a reference to a range variable or capturing one in a closure can cause all kinds of fun bugs.
+* **Be careful with arrays.** An array is a value type; a slice is a reference type. `[N]Type` is an array; `[]Type` is a slice. `array[:]` is equivalent to `&array`, as it creates a slice that points to the array.
+* **Don't panic.** In general, the only case where a panic is appropriate is conditions where the program or at least the goroutine should crash.
+* **Don't ignore errors.** It is rarely appropriate to completely ignore an error. If a function needs to return a recoverable error, such as 'entry not found', use a specific error value and have the caller check for it.
+* **Don't use pointers to `string`.** Since we're not writing a general purpose API like gRPC, the only reason to use `*string` is to differentiate between `nil` and `""`, and there is rarely a good reason to do that.
+* **Don't use pointers to `time.Time`.** The official Go docs make it pretty clear that `time.Time` should be passed by value, not by reference.
