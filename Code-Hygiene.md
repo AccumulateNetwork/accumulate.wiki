@@ -4,6 +4,7 @@
 * **Don't ignore errors.** It is rarely appropriate to completely ignore an error. If a function needs to return a recoverable error, such as 'entry not found', use a specific error value and have the caller check for it.
 * **Don't use pointers to `string`.** Since we're not writing a general purpose API like gRPC, the only reason to use `*string` is to differentiate between `nil` and `""`, and there is rarely a good reason to do that.
 * **Don't use pointers to `time.Time`.** The official Go docs make it pretty clear that `time.Time` should be passed by value, not by reference.
+* **Don't use pointers to slices.** Except when a function needs to modify a slice in-place, using a pointer to a slice (instead of just a slice) adds an unnecessary level of indirection.
 
 ### Range variable example
 
