@@ -1,3 +1,9 @@
-Welcome to the accumulated wiki!
+# Links
 
-Latest binaries: https://gitlab.com/accumulatenetwork/accumulated/-/jobs/artifacts/develop/browse?job=build
+* [Latest binaries](https://gitlab.com/accumulatenetwork/accumulated/-/jobs/artifacts/develop/browse?job=build)
+* [Docker images(https://gitlab.com/accumulatenetwork/accumulate/container_registry)
+
+# Documentation
+
+* [GitBook](https://docs.accumulatenetwork.io/accumulate/)
+* [Docs folder](https://github.com/AccumulateNetwork/accumulate/tree/develop/docs)
